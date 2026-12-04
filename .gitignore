@@ -1,0 +1,6 @@
+# Built app
+*.exe
+
+# Personal: the log lists the names and locations of converted files
+*.log
+notifications.on
