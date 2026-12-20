@@ -1,4 +1,5 @@
 # Builds DropWheel.exe with the C# compiler that ships with Windows.
+param([string]$Out = "$PSScriptRoot\DropWheel.exe")
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 $fw = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319"
@@ -12,7 +13,7 @@ $refs = @(
     "$meta\Windows.Foundation.winmd", "$meta\Windows.Data.winmd", "$meta\Windows.Storage.winmd"
 ) | ForEach-Object { "/reference:$_" }
 
-& "$fw\csc.exe" /nologo /target:winexe /platform:x64 /optimize+ /out:"$root\DropWheel.exe" `
+& "$fw\csc.exe" /nologo /target:winexe /platform:x64 /optimize+ /out:"$Out" `
     /win32manifest:"$root\src\app.manifest" $refs "$root\src\*.cs"
 if ($LASTEXITCODE -ne 0) { throw "Build failed." }
-"Built $root\DropWheel.exe"
+"Built $Out"

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Threading.Tasks;
 
 namespace DropWheel
 {
@@ -53,7 +54,8 @@ namespace DropWheel
             int tilesX = (width + block - 1) >> BlockBits, tilesY = (height + block - 1) >> BlockBits;
             var modeImage = new uint[tilesX * tilesY];
             var residual = new uint[count];
-            for (int ty = 0; ty < tilesY; ty++)
+            Parallel.For(0, tilesY, ty =>
+            {
                 for (int tx = 0; tx < tilesX; tx++)
                 {
                     int x1 = Math.Min(width, (tx + 1) * block), y1 = Math.Min(height, (ty + 1) * block);
@@ -79,6 +81,7 @@ namespace DropWheel
                         for (int x = tx * block; x < x1; x++)
                             residual[y * width + x] = Sub(pixels[y * width + x], Predict(pixels, width, x, y, best));
                 }
+            });
 
             var w = new BitWriter();
             w.Put(0x2f, 8);

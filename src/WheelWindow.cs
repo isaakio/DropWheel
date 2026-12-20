@@ -316,17 +316,4 @@ namespace DropWheel
             catch (Exception ex) { Log.Write("Drag image: " + ex.Message); helper = null; }
         }
     }
-
-    [ComImport, Guid("4657278A-411B-11d2-839A-00C04FD918D0")]
-    class DragDropHelper { }
-
-    [ComImport, Guid("4657278B-411B-11d2-839A-00C04FD918D0"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
-    interface IDropTargetHelper
-    {
-        void DragEnter(IntPtr window, ComData data, ref Native.POINT point, int effect);
-        void DragLeave();
-        void DragOver(ref Native.POINT point, int effect);
-        void Drop(ComData data, ref Native.POINT point, int effect);
-        void Show([MarshalAs(UnmanagedType.Bool)] bool show);
-    }
 }
